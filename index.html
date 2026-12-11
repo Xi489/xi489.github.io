@@ -1,77 +1,67 @@
 <!DOCTYPE html>
-<!-- This page is adapted from w3schools "How to make a link tree website https://www.w3schools.com/howto/howto_website_create_linktree.asp" -->
 <html lang="en">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Add your name below -->
-  <title>Dingxi Chen</title>
-  <link rel="stylesheet" href="css/style.css?v=20261120">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dingxi Chen | Digital Media Portfolio</title>
+  <link rel="stylesheet" href="css/style.css?v=20261211">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet">
 </head>
 
-<body class="main-text-color">
-  <!-- Content container. Everything except footer goes here -->
-  <div class="container">
-    <!-- Image and name container. Put your replacement photo—which you should crop to be square—in the images folder, then change the source attribute to images/yourportraitfilename.jpg. This path says, "Look in the images folder for yourportraitfilename.jpg." Be sure to change the alt text, too. -->
-    <div class="image-container">
-      <img src="images/beach-avatar.jpg" alt="Dingxi standing by the ocean in a dark jacket.">
-    </div>
-    <div class="intro">
-      I'm <span class="name"><strong>Dingxi Chen</strong></span>, a Virginia Tech student exploring gaming, sports, and digital media.
-    </div>
-    <div class="section-header">
-      <h1>My work</h1>
-    </div>
-    <!-- Replace the # inside of the href="#" with your links. -->
-    <div class="links-container">
-      <div class="button toggle">Blog post</div>
-      <div class="slidedown">
+<body>
+  <main class="container">
+    <header>
+      <img class="portrait" src="images/beach-avatar.jpg" width="132" height="132" alt="Dingxi standing by the ocean in a dark jacket.">
+      <h1>Dingxi Chen</h1>
+      <p class="intro">I’m a Computer Science major at Virginia Tech who tells stories about games and sports. I write about the pressure of ranked play, break down team strategy on video, and explore what basketball fans miss in a highlight reel.</p>
+    </header>
+
+    <section aria-labelledby="work-heading">
+      <h2 id="work-heading">My work</h2>
+      <details name="project">
+        <summary class="button">Blog post</summary>
         <div class="description">
-          <h2>When Ranked Games Stop Feeling Like Games</h2>
-          <p>Why can one ranked match ruin your whole night? A look at rank pressure, toxic teammates, and how to keep competitive gaming fun.</p>
-          <a href="https://medium.com/@cdxwenzhou489/when-ranked-games-stop-feeling-like-games-8cf2965c84cc" class="external-link" target="_blank">Read</a>
+          <h3>When Ranked Games Stop Feeling Like Games</h3>
+          <p>Why does one loss sometimes stick with you all night, and what helps ranked play feel like a game again?</p>
+          <a href="https://medium.com/@cdxwenzhou489/when-ranked-games-stop-feeling-like-games-8cf2965c84cc" target="_blank" rel="noopener noreferrer">Read on Medium</a>
         </div>
-      </div>
+      </details>
 
-      <div class="button toggle">Video</div>
-      <div class="slidedown">
+      <details name="project">
+        <summary class="button">Video</summary>
         <div class="description">
-          <h2>Read the Round Assignment</h2>
-          <p>Follow a VALORANT round as the team changes its plan and calls for a rotation to B.</p>
-          <a href="https://youtu.be/1dswbOG3hbo" class="external-link" target="_blank" rel="noopener noreferrer" aria-label="Watch Read the Round Assignment on YouTube">Watch</a>
+          <h3>Read the Round Assignment</h3>
+          <p>Listen for the call to rotate to B and follow the decision that changes the team’s plan mid-round in VALORANT.</p>
+          <a href="https://youtu.be/1dswbOG3hbo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
         </div>
-      </div>
+      </details>
 
-      <div class="button toggle">Podcast</div>
-      <div class="slidedown">
+      <details name="project">
+        <summary class="button">Podcast</summary>
         <div class="description">
-          <h2>How Does Short Formed Media Impact Professional Sports?</h2>
-          <p>Can a few viral plays replace the feeling of watching a full game? Join our student discussion on streaming costs, athlete celebrity, and the context sports clips leave behind.</p>
-          <a href="https://soundcloud.com/binh-phan-931679683/how-does-short-formed-media?si=901d45d8461a41f39a5adaf86018f493&amp;utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing" class="external-link" target="_blank" rel="noopener noreferrer">Listen</a>
+          <h3>How Does Short Formed Media Impact Professional Sports?</h3>
+          <p>My classmates and I discuss what fans can miss when a full game gets cut down to a few viral plays.</p>
+          <a href="https://soundcloud.com/binh-phan-931679683/how-does-short-formed-media?si=901d45d8461a41f39a5adaf86018f493&amp;utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing" target="_blank" rel="noopener noreferrer">Listen on SoundCloud</a>
         </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">About me</h2>
+      <div class="profile-links">
+        <a class="button" href="Dingxi-Chen-Resume.pdf">Résumé (PDF)</a>
+        <a class="button" href="https://github.com/Xi489" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <!-- Replace # with PDF from Google Docs, or replace the entire section with whatever you want. Or delete it! Or add another section below it!-->
-    <div class="section-header">
-      <h1>About me</h1>
-    </div>
-
-    <div class="links-container">
-      <a href="https://github.com/Xi489" class="button" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-
-  </div>
-  <div class="footer">
-    <p>© Dingxi Chen, 2026. Based on a design by <a
-        href="https://www.w3schools.com/howto/howto_website_create_linktree.asp" target="_blank">w3schools</a>.
-    </p>
-  </div>
-  <script type="text/javascript" src="js/slider.js"></script>
+  <footer>
+    © Dingxi Chen, 2026. Based on a design by
+    <a href="https://www.w3schools.com/howto/howto_website_create_linktree.asp">W3Schools</a>.
+  </footer>
 </body>
 
 </html>

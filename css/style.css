@@ -1,237 +1,175 @@
 :root {
-    --primaryText: #fff;
-    --secondaryText: #a6e3db;
-    --primary: rgba(20, 74, 78, .94);
-    --secondary: rgba(25, 98, 100, .94);
-    --buttonHover: rgba(29, 89, 92, .96);
-    --smallButtonHover: rgba(0, 0, 0, .25);
+    color-scheme: dark;
+    --text: #fff;
+    --accent: #b2e9e2;
+    --button: rgba(20, 74, 78, .96);
+    --button-hover: #1b5e60;
+    --border: rgba(221, 246, 243, .78);
+}
+
+* {
+    box-sizing: border-box;
 }
 
 html {
-    box-sizing: border-box;
-    /* keeps button boxes within phone screen width */
-    -ms-text-size-adjust: 100%;
-    -webkit-text-size-adjust: 100%;
-    height: 100%;
     background-color: #232728;
-}
-
-*,
-*:before,
-*:after {
-    box-sizing: inherit;
 }
 
 body {
     margin: 0;
-    min-height: 100%;
-    /* Darken the background image to keep text readable over the fog. */
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(../images/landscape-background.jpg);
-    /* Prevents the browser from repeating or "tiling" the background image */
-    background-repeat: no-repeat;
-    background-position: center;
-    /* Freezes the image so that even the content scrolls down, the background stays put */
-    background-attachment: fixed;
-    /* Resizes the background image to cover the entire container */
-    background-size: cover;
-    font-family: "Manrope", Verdana, sans-serif;
-    line-height: 1.5;
-    font-size: 18px;
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
-}
-
-h1 {
-    font-size: 1em;
-}
-
-h2 {
-    font-size: 1em;
-    margin-bottom: 0;
-}
-
-img {
-    margin: .5em 1em;
-    /* border: 1px solid #ccc; */
-    border-radius: 50%;
-    height: 150px;
-    max-width: 100%;
-    object-fit: cover;
-    /* Resizes the image to cover the entire container */
+    color: var(--text);
+    background: linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .65)),
+                url(../images/landscape-background.jpg) center / cover no-repeat fixed;
+    font: 1.0625rem/1.55 "Manrope", Verdana, sans-serif;
 }
 
 .container {
-    text-align: center;
-    width: 100%;    
-    padding: 0;
-    margin-right: auto;
-    margin-left: auto;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.image-container {
-    text-align: center;
-    width: 100%;
-}
-
-.main-text-color {
-    color: var(--primaryText);
-}
-
-.name {
-    color: var(--secondaryText);
-}
-
-.name strong {
-    background-color: rgba(0, 0, 0, 0.50);
-}
-
-.section-header {
-    padding-top: .5em;
-}
-
-.button,
-.intro,
-.links-container,
-.slidedown,
-.external-link {
-    width: 100%;
-    min-width: 50%;
-    padding: .5em 1em;
-    text-decoration: none;
-    color: inherit;
+    width: min(100% - 2.5rem, 32rem);
+    margin: auto;
+    padding: clamp(1.5rem, 5vh, 3.25rem) 0;
     text-align: center;
 }
 
-.button, .external-link {
-    border: 1px solid var(--primaryText);
-    border-radius: 20px;
-    box-shadow: 7px 6px 28px 1px rgba(0, 0, 0, 0.24);
-    overflow: hidden;
-    white-space: nowrap;
-    display: inline-block;
-    background-color: var(--primary);
-    cursor: pointer;
-    transition: 0.2s all;
+.portrait {
+    display: block;
+    width: 8.25rem;
+    height: 8.25rem;
+    margin: 0 auto 1rem;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    object-fit: cover;
 }
 
-.button:not(.highlight) {
-    background-color: var(--primary);
+h1, h2, h3, p {
+    margin: 0;
 }
 
-@media (hover: hover) {
-    .button:hover { background-color: var(--buttonHover); }
+h1 {
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    color: var(--accent);
 }
-
-.button.highlight {
-    background-color: var(--secondary);
-}
-
-.button:active, .external-link:active { 
-    transform: scale(0.98); 
-    /* Scaling button to 0.98 to its original size */ 
-    box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24); 
-    /* Lowering the shadow */ 
-} 
 
 .intro {
-    margin: 0 auto;
+    margin: .65rem auto 0;
+    text-wrap: pretty;
 }
 
-.section {
-    margin-top: 1em;
+section {
+    margin: 1.55rem auto 0;
+    max-width: 27rem;
 }
 
-.slidedown {
-    margin: 0 auto;
-    padding: 0;
-    -webkit-transition: height .4s ease;
-    -o-transition: height .4s ease;
-    transition: height .4s ease;
-    overflow: hidden;
-    height: 0;
+h2 {
+    margin-bottom: .65rem;
+    font-size: 1.14rem;
 }
 
-.external-link {
-    border: 1px solid var(--primaryText);
-    border-radius: 20px;
-    background-color: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    margin: .5em auto 1.5em auto;
+.button {
+    display: block;
+    position: relative;
+    padding: .64rem 1.15rem;
+    color: var(--text);
+    background: var(--button);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
     text-decoration: none;
-    color: inherit;
-    height: 2em;
-    width: 6em;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-.external-link:hover {
-    background-color: var(--smallButtonHover)
+details + details {
+    margin-top: .45rem;
+}
+
+summary.button {
+    list-style: none;
+    padding-inline: 2.5rem;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "";
+    position: absolute;
+    inset: 50% 1.2rem auto auto;
+    width: .5rem;
+    height: .5rem;
+    border: solid var(--accent);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-70%) rotate(45deg);
+}
+
+details[open] summary::after {
+    transform: translateY(-25%) rotate(225deg);
+}
+
+details[open] summary, .button:hover {
+    background: var(--button-hover);
+}
+
+a:focus-visible, summary:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 
 .description {
-    display: flex;
+    margin-top: .4rem;
+    padding: 1rem 1.15rem;
+    background: rgba(12, 31, 33, .92);
+    border-radius: .8rem;
     text-align: left;
-    flex-direction: column;
-    padding: 0 .6em;
 }
 
-.description > p {
-    margin: .5em 0;
+h3 {
+    font-size: 1.08rem;
+    line-height: 1.4;
 }
 
-.footer {
-  font-size: .66em;
-  background-color: rgba(0, 0, 0, .5);
-  color: rgba(225, 225, 225, .8);
-  text-decoration: none;
-  width: 100%;
-  min-height: 3em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+.description p {
+    margin: .4rem 0 .6rem;
 }
 
-.footer a {
+.description a {
+    color: var(--accent);
+    font-weight: 700;
+    text-underline-offset: .2em;
+}
+
+.profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.profile-links a {
+    flex: 1 1 8rem;
+    display: grid;
+    place-items: center;
+    padding-inline: .45rem;
+}
+
+footer {
+    width: 100%;
+    padding: .6rem 1rem;
+    background: rgba(0, 0, 0, .55);
+    text-align: center;
+    font-size: .76rem;
+}
+
+footer a {
     color: inherit;
 }
 
 @media (max-width: 767px) {
     body {
         background-attachment: scroll;
-    }
-}
-
-/* Media queries allow you to change style properties according to the screen width. In this case, if the screen is AT LEAST 540 pixels wide (bigger than a standard phone), the .container resizes to 540 pixels and the buttons and intro resize to 85% of the container width */
-@media (min-width: 540px) {
-    .container {
-        max-width: 540px;
-    }
-    
-    .button,
-    .intro,
-    .slidedown {
-        width: 85%;
-    }
-}
-
-/* If the screen is AT LEAST 768 pixels wide (standard tablet or larger), the .container resizes to 750 pixels and the buttons and intro resize to 40% of the container width */
-@media (min-width: 768px) {
-    .container {
-        max-width: 768px;
-    }
-    
-    .button,
-    .intro,
-    .slidedown {
-        width: 40%;
     }
 }
